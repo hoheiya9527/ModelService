@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="com.test.models.semantic" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application>
+        <!-- QNN HTP stub dlopens the vendor RPC library on Android 12+. -->
+        <uses-native-library
+            android:name="libcdsprpc.so"
+            android:required="false" />
+
+        <service
+            android:name=".SemanticService"
+            android:exported="true"
+            android:process=":semantic">
+            <intent-filter>
+                <action android:name="com.test.modelservice.action.BIND_SEMANTIC" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

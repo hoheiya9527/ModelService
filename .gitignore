@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Runtime / model binaries are distributed separately; see MODELS.md.
+/model-semantic/src/main/jniLibs/
+/model-semantic/libs/*.jar

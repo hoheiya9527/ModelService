@@ -1,0 +1,54 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+def aarName = "model-api"
+def aarVersion = "1.0.0"
+
+android {
+    namespace 'com.test.modelservice.api'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 26
+        versionCode 1
+        versionName aarVersion
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        aidl true
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+}
+
+// gradlew :model-api:buildAar
+// 产物：model-api/build/outputs/aar/model-api-1.0.0.aar
+tasks.register("buildAar") {
+    group = "build"
+    description = "编译并输出 ${aarName}-${aarVersion}.aar"
+    dependsOn("assembleRelease")
+    doLast {
+        def aarDir = layout.buildDirectory.dir("outputs/aar").get().asFile
+        def src = new File(aarDir, "${project.name}-release.aar")
+        if (!src.exists()) {
+            throw new GradleException("未找到 AAR: ${src}")
+        }
+        def dest = new File(aarDir, "${aarName}-${aarVersion}.aar")
+        if (dest.exists()) {
+            dest.delete()
+        }
+        if (!src.renameTo(dest)) {
+            dest.bytes = src.bytes
+            src.delete()
+        }
+        println ">> AAR: ${dest.absolutePath}"
+    }
+}
